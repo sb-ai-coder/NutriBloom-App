@@ -1,86 +1,17 @@
-import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { LayoutDashboard, CalendarDays, UtensilsCrossed, BookOpen, User } from 'lucide-react-native';
-
-import { useApp } from '../context/AppContext';
-import { COLORS } from '../theme';
-
-import WelcomeScreen from '../screens/WelcomeScreen';
-import LoginScreen from '../screens/LoginScreen';
-import DashboardScreen from '../screens/DashboardScreen';
-import MealPlannerScreen from '../screens/MealPlannerScreen';
-import RecipesScreen from '../screens/RecipesScreen';
-import RecipeDetailScreen from '../screens/RecipeDetailScreen';
-import FoodDiaryScreen from '../screens/FoodDiaryScreen';
-import FavoritesScreen from '../screens/FavoritesScreen';
-import ProgressScreen from '../screens/ProgressScreen';
-import ProfileScreen from '../screens/ProfileScreen';
-
-const Stack = createNativeStackNavigator();
-const Tab = createBottomTabNavigator();
-
-function MainTabs() {
-  return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerShown: false,
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.textMuted,
-        tabBarStyle: {
+tabBarStyle: {
           backgroundColor: COLORS.surface,
           borderTopColor: COLORS.border,
-          height: 70,
-          paddingBottom: 12,
+          minHeight: 72,
           paddingTop: 8,
+          paddingBottom: 16,
+        },
+        tabBarItemStyle: {
+          justifyContent: 'center',
+          alignItems: 'center',
         },
         tabBarLabelStyle: {
-          fontSize: 12,
+          fontSize: 11,
           fontWeight: '600',
-          marginBottom: 2,
+          lineHeight: 14,
+          marginBottom: 4,
         },
-        tabBarIcon: ({ color, size }) => {
-          if (route.name === 'Dashboard') return <LayoutDashboard size={size} color={color} />;
-          if (route.name === 'Planner') return <CalendarDays size={size} color={color} />;
-          if (route.name === 'Recipes') return <UtensilsCrossed size={size} color={color} />;
-          if (route.name === 'Diary') return <BookOpen size={size} color={color} />;
-          if (route.name === 'Profile') return <User size={size} color={color} />;
-          return null;
-        },
-      })}
-    >
-      <Tab.Screen name="Dashboard" component={DashboardScreen} />
-      <Tab.Screen name="Planner" component={MealPlannerScreen} />
-      <Tab.Screen name="Recipes" component={RecipesScreen} />
-      <Tab.Screen name="Diary" component={FoodDiaryScreen} />
-      <Tab.Screen name="Profile" component={ProfileScreen} />
-    </Tab.Navigator>
-  );
-}
-
-export default function AppNavigator() {
-  const { isAuthenticated, isLoaded } = useApp();
-
-  if (!isLoaded) return null;
-
-  return (
-    <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {!isAuthenticated ? (
-          <>
-            <Stack.Screen name="Welcome" component={WelcomeScreen} />
-            <Stack.Screen name="Login" component={LoginScreen} />
-          </>
-        ) : (
-          <>
-            <Stack.Screen name="MainTabs" component={MainTabs} />
-            <Stack.Screen name="RecipeDetail" component={RecipeDetailScreen} />
-            <Stack.Screen name="Favorites" component={FavoritesScreen} />
-            <Stack.Screen name="Progress" component={ProgressScreen} />
-          </>
-        )}
-      </Stack.Navigator>
-    </NavigationContainer>
-  );
-}
