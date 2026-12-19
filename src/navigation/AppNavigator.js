@@ -31,13 +31,14 @@ function MainTabs() {
         tabBarStyle: {
           backgroundColor: COLORS.surface,
           borderTopColor: COLORS.border,
-          height: 62,
-          paddingBottom: 8,
-          paddingTop: 6,
+          height: 70,
+          paddingBottom: 12,
+          paddingTop: 8,
         },
         tabBarLabelStyle: {
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: '600',
+          marginBottom: 2,
         },
         tabBarIcon: ({ color, size }) => {
           if (route.name === 'Dashboard') return <LayoutDashboard size={size} color={color} />;
