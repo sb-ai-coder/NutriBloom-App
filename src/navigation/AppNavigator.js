@@ -31,26 +31,30 @@ function MainTabs() {
         tabBarStyle: {
           backgroundColor: COLORS.surface,
           borderTopColor: COLORS.border,
-          minHeight: 72,
-          paddingTop: 8,
-          paddingBottom: 16,
+          borderTopWidth: 1,
+          height: 68,
+          paddingTop: 6,
+          paddingBottom: 10,
         },
         tabBarItemStyle: {
           justifyContent: 'center',
           alignItems: 'center',
+          height: 52,
         },
         tabBarLabelStyle: {
           fontSize: 11,
           fontWeight: '600',
           lineHeight: 14,
-          marginBottom: 4,
+          marginTop: 2,
+          marginBottom: 0,
         },
-        tabBarIcon: ({ color, size }) => {
-          if (route.name === 'Dashboard') return <LayoutDashboard size={size} color={color} />;
-          if (route.name === 'Planner') return <CalendarDays size={size} color={color} />;
-          if (route.name === 'Recipes') return <UtensilsCrossed size={size} color={color} />;
-          if (route.name === 'Diary') return <BookOpen size={size} color={color} />;
-          if (route.name === 'Profile') return <User size={size} color={color} />;
+        tabBarIcon: ({ color }) => {
+          const iconSize = 20;
+          if (route.name === 'Dashboard') return <LayoutDashboard size={iconSize} color={color} />;
+          if (route.name === 'Planner') return <CalendarDays size={iconSize} color={color} />;
+          if (route.name === 'Recipes') return <UtensilsCrossed size={iconSize} color={color} />;
+          if (route.name === 'Diary') return <BookOpen size={iconSize} color={color} />;
+          if (route.name === 'Profile') return <User size={iconSize} color={color} />;
           return null;
         },
       })}
