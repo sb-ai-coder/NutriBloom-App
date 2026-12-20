@@ -68,6 +68,7 @@ export default function RecipesScreen({ navigation }) {
       <FlatList
         data={filtered}
         keyExtractor={(item) => item.id}
+        style={styles.flatList}
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => {
@@ -117,7 +118,7 @@ export default function RecipesScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: COLORS.background },
+  safe: { flex: 1, minHeight: 0, backgroundColor: COLORS.background },
   header: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8 },
   title: { fontSize: 22, fontWeight: '800', color: COLORS.text },
   subtitle: { fontSize: 13, color: COLORS.textSecondary, marginTop: 2, marginBottom: 12 },
@@ -147,7 +148,8 @@ const styles = StyleSheet.create({
   catChipActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
   catText: { fontSize: 13, fontWeight: '600', color: COLORS.textSecondary },
   catTextActive: { color: '#FFFFFF' },
-  list: { padding: 16, paddingTop: 8, paddingBottom: 32 },
+  flatList: { flex: 1, minHeight: 0 },
+  list: { padding: 16, paddingTop: 8, paddingBottom: 120 },
   card: {
     flexDirection: 'row',
     backgroundColor: COLORS.surface,
